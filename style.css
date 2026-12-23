@@ -1,0 +1,245 @@
+
+:root {
+    --background: #050c18;
+    --primary: #38bdf8;
+    --secondary: #7dd3fc;
+    --text: #e0f2fe;
+    --muted: #64748b;
+    --border: rgba(56, 189, 248, 0.18);
+    --green: #4ade80;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: radial-gradient(
+        ellipse at center,
+        #0c1e35 0%,
+        #050c18 65%,
+        #020617 100%
+    );
+    color: var(--text);
+    font-family: "SF Mono", "Menlo", "Monaco", monospace;
+}
+
+/* Animated background layers */
+
+#matrixCanvas,
+#particleCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#matrixCanvas {
+    z-index: 0;
+    opacity: 0.18;
+}
+
+#particleCanvas {
+    z-index: 1;
+    opacity: 0.55;
+}
+
+/* Main wallpaper */
+
+.wallpaper {
+    position: absolute;
+    inset: 30px;
+    z-index: 2;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+/* Header */
+
+.header {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    right: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.workspace-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--primary);
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--secondary);
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    animation: pulse 3s infinite;
+}
+
+/* Center content */
+
+.center-content {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    text-align: center;
+}
+
+.clock-label {
+    color: var(--primary);
+    font-size: 12px;
+    letter-spacing: 7px;
+    margin-bottom: 18px;
+}
+
+#clock {
+    font-size: clamp(48px, 10vw, 160px);
+    font-weight: 300;
+    letter-spacing: 5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    text-shadow:
+        0 0 20px rgba(56, 189, 248, 0.35),
+        0 0 60px rgba(56, 189, 248, 0.15);
+}
+
+#date {
+    margin-top: 12px;
+    color: var(--secondary);
+    font-size: clamp(11px, 1.2vw, 18px);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.separator {
+    width: 140px;
+    height: 1px;
+    margin: 35px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--primary),
+        transparent
+    );
+}
+
+.developer-name {
+    font-size: clamp(18px, 2.5vw, 36px);
+    font-weight: 400;
+    letter-spacing: 8px;
+    color: var(--text);
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+/* Terminal panel */
+
+.terminal {
+    position: absolute;
+    bottom: 65px;
+    left: 28px;
+    width: min(380px, calc(100% - 56px));
+    min-height: 140px;
+    padding: 18px;
+    background: rgba(5, 12, 24, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.terminal-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary);
+}
+
+#terminal-output {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+.cursor {
+    color: var(--primary);
+    animation: blink 1.2s infinite;
+}
+
+/* Footer */
+
+.footer {
+    position: absolute;
+    bottom: 22px;
+    left: 28px;
+    right: 28px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* Lightweight animations */
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Reduced motion support */
+
+@media (prefers-reduced-motion: reduce) {
+    .status-dot,
+    .cursor {
+        animation: none;
+    }
+}
