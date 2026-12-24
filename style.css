@@ -243,3 +243,56 @@ body {
         animation: none;
     }
 }
+
+/* ==========================================
+   Enhanced Brightness and Neon Glow
+   ========================================== */
+
+/* Main digital clock */
+#clock {
+    color: #ffffff;
+    text-shadow:
+        0 0 10px rgba(125, 211, 252, 0.8),
+        0 0 25px rgba(56, 189, 248, 0.5),
+        0 0 45px rgba(56, 189, 248, 0.25);
+}
+
+/* Date display */
+#date {
+    color: #bae6fd;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+}
+
+/* Developer name */
+.developer-name {
+    color: #ffffff;
+    text-shadow:
+        0 0 10px rgba(125, 211, 252, 0.7),
+        0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+/* Header and system labels */
+.workspace-label,
+.clock-label,
+.terminal-header,
+.system-status {
+    color: #7dd3fc;
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+}
+
+/* Terminal text */
+#terminal-output {
+    color: #86efac;
+    text-shadow: 0 0 6px rgba(74, 222, 128, 0.4);
+}
+
+/* Footer text */
+.footer {
+    color: #94a3b8;
+    text-shadow: 0 0 5px rgba(148, 163, 184, 0.3);
+}
+
+/* Glowing separator */
+.separator {
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
